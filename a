@@ -1,0 +1,30 @@
+package com.example.soloeroffpatch;
+
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraft.server.level.ServerPlayer;
+
+@Mod("soloeroffpatch")
+public class SoloEroOffPatch {
+
+    public static final java.util.UUID ALLOWED_PLAYER_UUID =
+            java.util.UUID.fromString("11f1a921-5c8c-45c0-836d-4e8214a4cd83");
+
+    public SoloEroOffPatch() {
+        // Register event listeners
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    @SubscribeEvent
+    public void onPlayerInteract(PlayerEvent.PlayerInteractEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer)) return;
+
+        ServerPlayer player = (ServerPlayer) event.getPlayer();
+        if (!player.getUUID().equals(ALLOWED_PLAYER_UUID)) {
+            // Cancel interaction if it's not the allowed player
+            event.setCanceled(true);
+        }
+    }
+
+}
